@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Portfolio media craft
 
-Treat every clip like a shipped product surface. Verify it frame by frame, not by eye at thumbnail size.
+Treat every clip like a shipped product surface. Verify it frame by frame, not by eye at thumbnail size. Full workflow: `.cursor/skills/portfolio-media/SKILL.md`.
 
 ## Motion
 - No jitter: segment into stable states, hold through brief flickers, and render moves with subpixel shifts (blend two rolls), never integer snaps or exponential follow.
@@ -16,13 +16,18 @@ Treat every clip like a shipped product surface. Verify it frame by frame, not b
 ## Framing
 - Show only what tells the story. Crop to the subject, remove stray chrome (history rows, queued chips, headers), and scale up (about 1.25x) so it reads on the card.
 - Don't clip overlays like menus and popovers; widen the crop or rebuild the edge cleanly.
-- Cursor overlays are synced to `video.currentTime`, with keyframes in frame percentages and a visible press on each click (see `CURSOR_TRACKS` in `viewer.js`).
+- Cursor overlays are synced to `video.currentTime`, with keyframes in frame percentages and a visible press on each click (see `CURSOR_TRACKS` in `viewer.js`). Remaking a clip can shift morph times — re-check clicks.
+
+## Encode fidelity
+- Default: `libx264`, `yuv420p`, preset `veryslow`, **CRF 14**, `aq-mode=3`, lanczos when scaling.
+- One process pass when possible; do not stack soft re-encodes. Back up before overwrite.
+- A 1600×900 UI clip under ~350 kbps is usually too soft — rebuild from a better master.
 
 ## Light and dark
 - Every clip and still ships both themes: `src`/`dark` and `poster`/`posterDark` in `viewer.js`, `data-video`/`data-video-dark` on cards.
 - Light versions must match the real app, not a guessed inversion. For Roblox Studio, use the Foundation tokens in `/Applications/RobloxStudio.app/.../RbxDesignFoundations-*/RbxDesignFoundations/Default/Light.lua` (panel `#F7F7F8`, card `#FFFFFF`, text `#202227`/`#494D5A`/`#6A6F81`, navy-tinted strokes, `#335FFF` buttons unchanged).
 - Recolor only the app chrome. Keep 3D viewports, colored icons and brand colors as they are.
-- Use `tools/media/lighten_studio.py` (structural recolor: opening-based surfaces, coverage-based text, luminance coverage for chroma-subsampled sources) and `tools/media/mockup_light.py` for laptop mockups (per-frame screen and viewport detection).
+- Use `tools/media/lighten_studio.py` and `tools/media/mockup_light.py`. Site page colors are separate from in-clip Studio chrome.
 
 ## Verification before reporting
 - Look at contact sheets and full-resolution crops of risky areas: borders, buttons, small links, corners, transitions.

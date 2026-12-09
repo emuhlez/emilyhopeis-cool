@@ -1,9 +1,9 @@
-import subprocess, sys
+import os, subprocess, sys
 import numpy as np
 
 W, H = 1600, 900
 BG = np.array([25, 25, 31], dtype=np.uint8)
-SRC = 'images/work/planning-mode-flow.mp4'
+SRC = os.environ.get('PLANNING_FLOW_SRC', 'images/work/planning-mode-flow-dark.mp4')
 VF = 'crop=456:863:0:205,pad=1600:900:592:18:color=0x19191f'
 
 dec = subprocess.Popen(
@@ -267,7 +267,9 @@ enc = subprocess.Popen(
     ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
      '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-',
      '-vf', 'crop=1280:720:160:90,scale=1600:900:flags=lanczos,tpad=stop_mode=clone:stop_duration=1.0,format=yuv420p',
-     '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-movflags', '+faststart',
+     '-an', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '14',
+     '-x264-params', 'aq-mode=3:aq-strength=1.0',
+     '-movflags', '+faststart',
      'images/work/planning-mode-chat-dark.mp4'],
     stdin=subprocess.PIPE)
 for f in frames:

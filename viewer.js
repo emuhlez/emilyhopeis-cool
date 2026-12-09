@@ -166,10 +166,11 @@
       title: 'BUILD',
       client: 'Roblox · 2026',
       description: 'The new way to make games on Roblox. One prompt, and a player becomes a creator.',
-      media: [
-        { type: 'image', src: 'images/work/build.jpg', dark: 'images/work/build-dark.jpg', alt: 'The BUILD mobile app listing games in progress', tile: 'alt' },
-        { type: 'image', src: 'images/work/build-new-chat.jpg', dark: 'images/work/build-new-chat-dark.jpg', alt: 'A new chat in the BUILD mobile app, waiting on a first prompt', tile: 'alt' }
-      ]
+      // Placeholder until the case study is ready: a password, then the mark bouncing.
+      // The hash is sha256("builders").
+      locked: 'a68dea7509a7f2dec7aef083c10c45c17f50dd1e625e310a241434762c84cb15',
+      bounce: true,
+      media: []
     },
     'emilys-desktop': {
       title: "Emily's Desktop",
@@ -283,9 +284,144 @@
   }
 
   function go(i) {
+    if (!current || !current.media.length) return;
     var n = current.media.length;
     index = (i + n) % n;
     renderMedia();
+  }
+
+  var bounceFrame = 0;
+  var UNLOCK_KEY = 'build-unlocked';
+
+  function isUnlocked(project) {
+    try { return sessionStorage.getItem(UNLOCK_KEY) === project.locked; }
+    catch (e) { return false; }
+  }
+
+  function sha256(text) {
+    var data = new TextEncoder().encode(text);
+    return crypto.subtle.digest('SHA-256', data).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+    });
+  }
+
+  function enterField() {
+    dialog.classList.add('viewer--field');
+    els.thumbs.replaceChildren();
+    els.thumbs.hidden = true;
+    els.count.textContent = '';
+    dialog.classList.remove('show-hint');
+  }
+
+  function stopBounce() {
+    if (bounceFrame) cancelAnimationFrame(bounceFrame);
+    bounceFrame = 0;
+  }
+
+  function showLock(project) {
+    enterField();
+    els.media.className = 'viewer-media';
+    els.media.replaceChildren();
+    var lock = document.createElement('div');
+    lock.className = 'viewer-lock';
+    lock.innerHTML =
+      '<p>This one is still private.</p>' +
+      '<form>' +
+        '<label class="visually-hidden" for="viewer-pass">Password</label>' +
+        '<input id="viewer-pass" type="password" name="password" autocomplete="current-password" placeholder="Password" required>' +
+        '<button type="submit">Enter</button>' +
+      '</form>' +
+      '<p class="viewer-lock-error" hidden>That password doesn\u2019t open this.</p>';
+    els.stage.appendChild(lock);
+    var form = lock.querySelector('form');
+    var input = lock.querySelector('input');
+    var error = lock.querySelector('.viewer-lock-error');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      sha256(input.value).then(function (hash) {
+        if (hash !== project.locked) {
+          error.hidden = false;
+          lock.classList.remove('is-wrong');
+          void lock.offsetWidth;
+          lock.classList.add('is-wrong');
+          input.select();
+          return;
+        }
+        try { sessionStorage.setItem(UNLOCK_KEY, project.locked); } catch (err) {}
+        lock.remove();
+        showBounce();
+      });
+    });
+    input.focus();
+  }
+
+  var NEBULA =
+    '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.35 2.63C11.37 1.44 13.14 1.08 13.96 1.89 15.26 3.18 13.64 6.95 10.32 10.31L10 10.63C9.61 11.01 9.2 11.38 8.8 11.72 9.57 12.26 10.32 12.69 11 12.98 11.7 13.28 12.27 13.42 12.69 13.43 13.11 13.45 13.27 13.34 13.33 13.28 13.39 13.22 13.49 13.06 13.47 12.64 13.45 12.22 13.31 11.65 13 10.96 12.85 10.62 12.66 10.27 12.45 9.91 12.34 9.72 12.35 9.48 12.49 9.31 12.71 9.05 13.12 9.08 13.29 9.37 14.49 11.39 14.85 13.17 14.04 13.98 12.75 15.29 8.98 13.66 5.61 10.35L5.3 10.03C5.01 9.73 4.73 9.43 4.47 9.13L4.21 8.82C3.67 9.6 3.24 10.35 2.95 11.03 2.65 11.73 2.51 12.3 2.49 12.72 2.48 13.13 2.58 13.3 2.64 13.36 2.71 13.42 2.87 13.52 3.29 13.5 3.71 13.48 4.28 13.34 4.97 13.03 5.3 12.88 5.65 12.69 6.01 12.48 6.2 12.37 6.44 12.38 6.61 12.52 6.87 12.74 6.84 13.15 6.55 13.32 4.53 14.52 2.76 14.88 1.94 14.07L1.88 14.01C0.69 12.66 2.32 8.95 5.58 5.64 6.08 5.13 6.59 4.66 7.1 4.24 6.33 3.69 5.58 3.26 4.9 2.97 4.29 2.71 3.78 2.57 3.37 2.53L3.21 2.52C2.79 2.5 2.63 2.61 2.57 2.67 2.51 2.73 2.41 2.9 2.43 3.31 2.45 3.73 2.59 4.3 2.9 4.99 3.07 5.37 3.28 5.76 3.52 6.16 3.66 6.39 3.6 6.69 3.38 6.85 3.15 7.01 2.83 6.95 2.68 6.71 1.42 4.63 1.03 2.8 1.86 1.97L1.92 1.91C3.27 0.71 6.97 2.34 10.29 5.61 10.79 6.11 11.26 6.62 11.69 7.13 12.24 6.35 12.66 5.6 12.95 4.93 13.25 4.23 13.39 3.66 13.41 3.24 13.42 2.82 13.31 2.66 13.25 2.6 13.19 2.54 13.03 2.44 12.61 2.46 12.19 2.48 11.62 2.62 10.93 2.93 10.6 3.08 10.25 3.26 9.89 3.47 9.7 3.58 9.47 3.57 9.3 3.43 9.04 3.21 9.06 2.8 9.35 2.63ZM7.93 4.85C7.38 5.3 6.83 5.8 6.29 6.34 5.75 6.89 5.26 7.45 4.83 8 5.27 8.54 5.77 9.09 6.32 9.63 6.86 10.18 7.42 10.67 7.97 11.1 8.52 10.66 9.07 10.16 9.61 9.61 10.15 9.06 10.64 8.51 11.07 7.96 10.63 7.41 10.13 6.86 9.58 6.32 9.03 5.78 8.48 5.29 7.93 4.85Z"/></svg>';
+
+  function showBounce() {
+    enterField();
+    var field = document.createElement('div');
+    field.className = 'viewer-field';
+    var bouncer = document.createElement('div');
+    bouncer.className = 'viewer-bouncer';
+    bouncer.innerHTML = NEBULA;
+    var inner = document.createElement('div');
+    inner.className = 'viewer-bouncer-inner';
+    while (bouncer.firstChild) inner.appendChild(bouncer.firstChild);
+    bouncer.appendChild(inner);
+    field.appendChild(bouncer);
+    els.stage.appendChild(field);
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var x = 0, y = 0, vx = 210, vy = 150;
+    var squash = 0, squashV = 0, axis = 'x';
+    var last = 0;
+
+    function place() {
+      var w = field.clientWidth, h = field.clientHeight;
+      var bw = bouncer.offsetWidth, bh = bouncer.offsetHeight;
+      if (reduce) {
+        bouncer.style.transform = 'translate(' + ((w - bw) / 2) + 'px,' + ((h - bh) / 2) + 'px)';
+        return;
+      }
+      x = Math.min(Math.max(x, 0), Math.max(w - bw, 0));
+      y = Math.min(Math.max(y, 0), Math.max(h - bh, 0));
+    }
+
+    function frame(now) {
+      bounceFrame = requestAnimationFrame(frame);
+      var dt = Math.min((now - (last || now)) / 1000, 0.05);
+      last = now;
+      var w = field.clientWidth, h = field.clientHeight;
+      var bw = bouncer.offsetWidth, bh = bouncer.offsetHeight;
+      x += vx * dt;
+      y += vy * dt;
+      if (x <= 0) { x = 0; vx = Math.abs(vx); axis = 'x'; squashV = 9; }
+      else if (x + bw >= w) { x = w - bw; vx = -Math.abs(vx); axis = 'x'; squashV = 9; }
+      if (y <= 0) { y = 0; vy = Math.abs(vy); axis = 'y'; squashV = 9; }
+      else if (y + bh >= h) { y = h - bh; vy = -Math.abs(vy); axis = 'y'; squashV = 9; }
+      squashV += -squash * 260 * dt - squashV * 12 * dt;
+      squash += squashV * dt;
+      var s = squash * 0.018;
+      var sx = axis === 'x' ? 1 - s : 1 + s * 0.6;
+      var sy = axis === 'y' ? 1 - s : 1 + s * 0.6;
+      bouncer.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      inner.style.transform = 'scale(' + sx + ',' + sy + ')';
+    }
+
+    x = field.clientWidth * 0.18;
+    y = field.clientHeight * 0.22;
+    place();
+    if (!reduce) bounceFrame = requestAnimationFrame(frame);
+  }
+
+  function clearField() {
+    stopBounce();
+    dialog.classList.remove('viewer--field');
+    var extra = els.stage.querySelector('.viewer-lock, .viewer-field');
+    if (extra) extra.remove();
   }
 
   function open(id, opts) {
@@ -303,8 +439,13 @@
     } else {
       els.link.hidden = true;
     }
-    renderThumbs();
-    renderMedia();
+    clearField();
+    if (project.locked && !isUnlocked(project)) showLock(project);
+    else if (project.bounce) showBounce();
+    else {
+      renderThumbs();
+      renderMedia();
+    }
     if (!dialog.open) {
       dialog.showModal();
       dialog.focus();
@@ -328,6 +469,7 @@
   // Closing undoes the history entry open() added, so the browser Back button
   // and Esc land in the same place.
   dialog.addEventListener('close', function () {
+    clearField();
     els.media.replaceChildren();
     document.body.classList.remove('is-viewing');
     current = null;
@@ -347,7 +489,7 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (!current) return;
+    if (!current || !current.media.length) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
     else if (e.key === 'Escape') { e.preventDefault(); close(); }

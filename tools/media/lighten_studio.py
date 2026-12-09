@@ -29,7 +29,8 @@ def encoder(out, w, h, still=False):
                                 stdin=subprocess.PIPE)
     return subprocess.Popen(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
                              '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', '30', '-i', '-',
-                             '-vf', 'format=yuv420p', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '22',
+                             '-vf', 'format=yuv420p', '-an', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '14',
+                             '-x264-params', 'aq-mode=3:aq-strength=1.0',
                              '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 
 # Roblox Studio Foundation tokens (RbxDesignFoundations/Default), dark mean luminance -> light RGB
