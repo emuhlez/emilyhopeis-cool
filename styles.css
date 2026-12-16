@@ -2412,10 +2412,9 @@ body.is-viewing { overflow: hidden; }
   align-items: baseline;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: 6px;
+  padding: 0.7rem 0;
 }
-.pr-row:nth-child(odd) { background: var(--surface-warm); }
+.pr-row + .pr-row { border-top: 1px solid var(--border); }
 
 .pr-row dt {
   margin: 0;
