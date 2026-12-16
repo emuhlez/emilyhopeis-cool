@@ -2393,3 +2393,42 @@ body.is-viewing { overflow: hidden; }
   .pm-skip,
   .work-source { transition: none; }
 }
+
+/* ============================================================
+   running: personal records
+   ------------------------------------------------------------
+   Plain line items, label left and time right. Times use the mono
+   face with tabular figures so the columns line up as they grow.
+   ============================================================ */
+.pr { margin-top: 7.5rem; }
+
+.pr-list {
+  margin: 0;
+  max-width: 32rem;
+}
+
+.pr-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+}
+.pr-row:nth-child(odd) { background: var(--surface-warm); }
+
+.pr-row dt {
+  margin: 0;
+  color: var(--fg);
+}
+.pr-row dd {
+  margin: 0;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .pr { margin-top: 4.5rem; }
+}
