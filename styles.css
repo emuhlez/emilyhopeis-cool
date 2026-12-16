@@ -740,8 +740,7 @@ a.tl-row:focus-visible .tl-arrow {
 .pillnav-id {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.125rem 0.5rem 0.125rem 0.125rem;
+  padding: 0.125rem;
   border-radius: 999px;
   color: var(--fg);
   text-decoration: none;
@@ -773,13 +772,6 @@ a.tl-row:focus-visible .tl-arrow {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.pillnav-name {
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
 }
 
 .pillnav-sep {
@@ -1294,7 +1286,6 @@ body.is-viewing { overflow: hidden; }
   .folio-page { padding: 6rem 1.25rem 3rem; }
   .folio-intro { margin-bottom: 4.5rem; }
   .pillnav { top: 0.875rem; }
-  .pillnav-name { font-size: 0.8125rem; }
   .work-grid { grid-template-columns: 1fr; }
 }
 
