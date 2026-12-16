@@ -830,14 +830,16 @@ a.tl-row:focus-visible .tl-arrow {
   color: var(--muted);
 }
 .folio-bio + .folio-bio { margin-top: 1rem; }
-.folio-bio a {
+.folio-bio a,
+.folio-footer a {
   color: var(--fg);
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s ease;
 }
-.folio-bio a:hover { text-decoration-color: currentColor; }
+.folio-bio a:hover,
+.folio-footer a:hover { text-decoration-color: currentColor; }
 
 .folio-main {
   max-width: none;
@@ -849,6 +851,23 @@ a.tl-row:focus-visible .tl-arrow {
   font-size: 1rem;
   font-weight: 500;
 }
+
+/* ---------- footer ----------
+   Role history on the left, contact on the right, both sitting on the
+   same baseline. Wraps to stacked blocks when the row runs out of room.
+-----------------------------------------------*/
+.folio-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  flex-wrap: wrap;
+  margin-top: 7.5rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.folio-footer p { margin: 0; }
+.folio-footer-now p + p { margin-top: 0.125rem; }
 
 /* ---------- work grid ---------- */
 .work-grid {
@@ -1284,6 +1303,7 @@ body.is-viewing { overflow: hidden; }
 
 @media (max-width: 640px) {
   .folio-page { padding: 6rem 1.25rem 3rem; }
+  .folio-footer { margin-top: 4.5rem; }
   .folio-intro { margin-bottom: 4.5rem; }
   .pillnav { top: 0.875rem; }
   .work-grid { grid-template-columns: 1fr; }
