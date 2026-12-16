@@ -65,7 +65,7 @@
       return answers.every(function (a) { return a !== null; });
     }
 
-    function renderPlan() {
+    function renderPlan(hadFocus) {
       elPanel.hidden = true;
       elPlan.hidden = false;
       elPlanList.innerHTML = '';
@@ -75,10 +75,14 @@
         li.textContent = QUESTIONS[i].options[a].label;
         elPlanList.appendChild(li);
       });
+      if (hadFocus) elReset.focus();
     }
 
     function render() {
-      if (done()) { renderPlan(); return; }
+      // Rebuilding the option list throws away whatever was focused, which
+      // kills the key bindings on the next press. Put focus back where it was.
+      var hadFocus = root.contains(document.activeElement);
+      if (done()) { renderPlan(hadFocus); return; }
       elPanel.hidden = false;
       elPlan.hidden = true;
 
@@ -120,6 +124,12 @@
         li.appendChild(btn);
         elOptions.appendChild(li);
       });
+
+      if (hadFocus) {
+        var refocus = elOptions.querySelector('.is-picked') ||
+                      elOptions.querySelector('.pm-option');
+        if (refocus) refocus.focus();
+      }
     }
 
     function pick(i) {
@@ -147,7 +157,6 @@
       answers = QUESTIONS.map(function () { return null; });
       at = 0;
       render();
-      elOptions.querySelector('button').focus();
     });
 
     root.addEventListener('keydown', function (e) {
