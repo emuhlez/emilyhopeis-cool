@@ -49,7 +49,7 @@
         <span class="peek" data-peek data-peek-media="images/roblox-platform.webp"><a href="https://www.roblox.com/">Roblox</a><span class="peek-card" aria-hidden="true"><span class="peek-tilt"><img class="peek-img" src="images/roblox-platform.webp" alt="" width="1200" height="627" loading="lazy" /><video class="peek-img" muted loop playsinline preload="none" hidden></video><span class="peek-glare"></span><span class="peek-caption">roblox.com ↗</span></span></span></span>
         and prototypes for design teams.
       </p>
-      <p class="folio-bio">Beyond work, I&rsquo;ve run <a href="#marathons">3 marathons</a> and am currently training for my fourth.</p>
+      <p class="folio-bio">Beyond work, I&rsquo;ve run 3 marathons and am currently training for my fourth.</p>
       <p class="folio-bio">Say hi on <a href="https://x.com/emilyhopelouie">X</a>, <a href="https://www.linkedin.com/in/emilyhlouie/">LinkedIn</a>, or by <a href="mailto:emilyhlouie@gmail.com">email</a>.</p>
     </header>
 
@@ -70,45 +70,19 @@
           </li>
 
           <li class="work-item">
-            <div class="work-card work-card--live">
-              <div class="work-media work-media--alt work-media--live">
-                <div class="pm" data-planning-demo>
-                  <div class="pm-panel" data-pm-panel>
-                    <div class="pm-head">
-                      <p class="pm-q" data-pm-question></p>
-                      <div class="pm-pager">
-                        <button type="button" class="pm-step" data-pm-prev aria-label="Previous question">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-                        </button>
-                        <span class="pm-count" data-pm-count></span>
-                        <button type="button" class="pm-step" data-pm-next aria-label="Next question">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-                        </button>
-                      </div>
-                    </div>
-                    <ul class="pm-options" data-pm-options></ul>
-                    <div class="pm-foot">
-                      <button type="button" class="pm-skip" data-pm-skip>Skip</button>
-                    </div>
-                  </div>
-
-                  <div class="pm-plan" data-pm-plan hidden>
-                    <p class="pm-plan-title">Here is the plan</p>
-                    <ul class="pm-plan-list" data-pm-plan-list></ul>
-                    <button type="button" class="pm-skip" data-pm-reset>Start over</button>
-                  </div>
-
-                  <p class="pm-hint">Pick an option, then use number keys to choose and arrow keys to move.</p>
+            <a class="work-card" href="#planning-mode" data-open="planning-mode" data-work
+              data-poster="images/work/planning-mode-chat.jpg" data-poster-dark="images/work/planning-mode-chat-dark.jpg"
+              data-video="images/work/planning-mode-chat.mp4" data-video-dark="images/work/planning-mode-chat-dark.mp4">
+              <div class="work-media work-media--alt">
+                <div class="work-frame">
+                  <img src="images/work/planning-mode-chat.jpg" alt="The Assistant asking clarifying questions about an obby in the chat panel before planning it" width="1600" height="900" />
+                  <video muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
-
-                <a class="work-source" href="#planning-mode" data-open="planning-mode" aria-label="Planning Mode: open the case study">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-                </a>
               </div>
               <div class="work-info">
-                <h3 class="work-title"><a href="#planning-mode" data-open="planning-mode">Planning Mode</a></h3>
+                <h3 class="work-title">Planning Mode</h3>
               </div>
-            </div>
+            </a>
           </li>
 
           <li class="work-item">
@@ -182,7 +156,6 @@
   <script src="theme.js"></script>
   <script src="peek.js"></script>
   <script src="viewer.js"></script>
-  <script src="planning-demo.js"></script>
   <script>
     // Work cards: theme-matched covers, and the card video plays while hovered
     // (or while mostly on screen on touch devices).
