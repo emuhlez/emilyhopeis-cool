@@ -166,11 +166,14 @@
       title: 'BUILD',
       client: 'Roblox · 2026',
       description: 'The new way to make games on Roblox. One prompt, and a player becomes a creator.',
-      // Placeholder until the case study is ready: a password, then the mark bouncing.
+      // Still private: the media sits behind a password.
       // The hash is sha256("builders").
       locked: 'a68dea7509a7f2dec7aef083c10c45c17f50dd1e625e310a241434762c84cb15',
-      bounce: true,
-      media: []
+      media: [
+        { type: 'video', src: 'images/work/build-welcome.mp4', dark: 'images/work/build-welcome-dark.mp4', poster: 'images/work/build-welcome.jpg', posterDark: 'images/work/build-welcome-dark.jpg', alt: 'From the welcome video to a first game built from one prompt' },
+        { type: 'video', src: 'images/work/build-playtest.mp4', dark: 'images/work/build-playtest-dark.mp4', poster: 'images/work/build-playtest.jpg', posterDark: 'images/work/build-playtest-dark.jpg', alt: 'From the games list into a playtest' },
+        { type: 'video', src: 'images/work/build-prompting.mp4', dark: 'images/work/build-prompting-dark.mp4', poster: 'images/work/build-prompting.jpg', posterDark: 'images/work/build-prompting-dark.jpg', alt: 'Prompting changes to the game during a playtest' }
+      ]
     },
     'emilys-desktop': {
       title: "Emily's Desktop",
@@ -351,7 +354,10 @@
         }
         try { sessionStorage.setItem(UNLOCK_KEY, project.locked); } catch (err) {}
         lock.remove();
-        showBounce();
+        if (project.bounce || !project.media.length) { showBounce(); return; }
+        clearField();
+        renderThumbs();
+        renderMedia();
       });
     });
     input.focus();
