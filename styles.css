@@ -181,8 +181,8 @@
 
   --kbd-bg: #2a2a2c;
 
-  --work-tile: #22211d;
-  --work-tile-alt: #23241e;
+  --work-tile: #1c1c1e;
+  --work-tile-alt: #1c1c1e;
 
   --shadow-card-hover: 0 12px 30px rgba(0, 0, 0, 0.5);
   --shadow-prototype:
@@ -254,8 +254,8 @@
 
     --kbd-bg: #2a2a2c;
 
-    --work-tile: #22211d;
-    --work-tile-alt: #23241e;
+    --work-tile: #1c1c1e;
+    --work-tile-alt: #1c1c1e;
 
     --shadow-card-hover: 0 12px 30px rgba(0, 0, 0, 0.5);
     --shadow-prototype:
